@@ -1202,9 +1202,6 @@ function Preloader() {
             transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
           />
         </div>
-        <div className="text-[#E1E0CC]/40 font-serif italic text-sm mt-4">
-          Loading Cinematics...
-        </div>
       </div>
     </motion.div>
   );
@@ -1232,7 +1229,7 @@ export default function App() {
     // Artificial minimum delay so the aesthetic loader can be appreciated,
     // plus waits for the video to be actually loaded.
     if (isVideoLoaded) {
-      const timer = setTimeout(() => setShowLoader(false), 2600); 
+      const timer = setTimeout(() => setShowLoader(false), 2600);
       return () => clearTimeout(timer);
     }
   }, [isVideoLoaded]);
@@ -1289,7 +1286,7 @@ export default function App() {
       {/* ── Hero Section ── */}
       <section
         id="home"
-        className="h-[100lvh] p-4 md:p-6 relative flex items-center justify-center bg-black overflow-hidden"
+        className="h-[100svh] p-3 sm:p-4 md:p-6 relative flex items-center justify-center bg-black overflow-hidden"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
@@ -1369,7 +1366,7 @@ export default function App() {
                     delay: 1.2,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="block text-[11vw] sm:text-[10vw] lg:text-[8vw] font-serif  text-[#E1E0CC] leading-[1.1] sm:leading-[1] whitespace-nowrap drop-shadow-2xl text-center"
+                  className="block text-[9vw] sm:text-[10vw] lg:text-[8vw] font-serif  text-[#E1E0CC] leading-[1.1] sm:leading-[1] whitespace-nowrap drop-shadow-2xl text-center"
                 >
                   Turning Ideas Into
                 </motion.span>
@@ -1393,7 +1390,7 @@ export default function App() {
                     "Creative Flow*",
                     "Visual Magic*",
                   ]}
-                  mainClassName="px-5 sm:px-12 bg-[#0a0a0a]/40 backdrop-blur-2xl border border-primary/20 text-primary overflow-hidden py-2 sm:py-5 justify-center rounded-[2rem] lg:rounded-full text-[8vw] sm:text-[7.5vw] lg:text-[5.5vw] font-serif italic leading-[1] tracking-[-0.03em] shadow-[0_0_80px_-15px_rgba(225,224,204,0.15)]"
+                  mainClassName="px-4 sm:px-12 bg-[#0a0a0a]/40 backdrop-blur-2xl border border-primary/20 text-primary overflow-hidden py-1.5 sm:py-5 justify-center rounded-[2rem] lg:rounded-full text-[7vw] sm:text-[7.5vw] lg:text-[5.5vw] font-serif italic leading-[1] tracking-[-0.03em] shadow-[0_0_80px_-15px_rgba(225,224,204,0.15)]"
                   staggerFrom={"last"}
                   initial={{ y: "100%" }}
                   animate={{ y: 0 }}
@@ -1408,7 +1405,7 @@ export default function App() {
           </div>
 
           {/* Bottom Controls */}
-          <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 z-20">
+          <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 md:bottom-10 md:left-10 z-20">
             <a href="#contact">
               <motion.button
                 initial={{ opacity: 0, y: 20 }}
@@ -1433,7 +1430,7 @@ export default function App() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 2.4, duration: 1 }}
-            className="absolute bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4 hidden sm:flex"
+            className="absolute bottom-4 sm:bottom-6 md:bottom-10 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-4"
           >
             <span className="text-[9px] uppercase tracking-[0.3em] font-mono text-primary/60">
               Scroll
