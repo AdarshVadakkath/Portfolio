@@ -1,0 +1,244 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Almarai", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", sans-serif;
+  --font-serif: "Instrument Serif", serif;
+  
+  --color-primary: #DEDBC8;
+}
+
+@layer base {
+  * {
+    font-family: var(--font-sans);
+  }
+  
+  body {
+    @apply bg-black text-[#E1E0CC] antialiased;
+  }
+}
+
+@layer utilities {
+  .noise-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .sekuya-regular {
+    font-family: "Sekuya", system-ui;
+    font-weight: 400;
+    font-style: normal;
+  }
+}
+
+/* ─── Marquee Keyframes ───────────────────────────────────────────────────── */
+
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* ─── Category Card ───────────────────────────────────────────────────────── */
+
+.marquee-category-card {
+  background: #0e0e0e;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1.25rem;
+  padding: 1.75rem 0 1.5rem;
+  overflow: hidden;
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.marquee-category-card:hover {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 80px rgba(222, 219, 200, 0.02);
+}
+
+/* ─── Category Header ─────────────────────────────────────────────────────── */
+
+.marquee-category-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 1.75rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  margin-bottom: 1.25rem;
+}
+
+.marquee-category-label {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #DEDBC8;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.15rem;
+}
+
+.marquee-category-desc {
+  font-size: 0.72rem;
+  color: rgba(222, 219, 200, 0.3);
+  letter-spacing: 0.02em;
+}
+
+.marquee-category-count {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(222, 219, 200, 0.2);
+  white-space: nowrap;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 9999px;
+}
+
+/* ─── Marquee Track ───────────────────────────────────────────────────────── */
+
+.marquee-container {
+  position: relative;
+  width: 100%;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  will-change: transform;
+  padding: 0.5rem 0;
+}
+
+.marquee-scroll-left {
+  animation: marquee-left 40s linear infinite;
+}
+
+.marquee-scroll-right {
+  animation: marquee-right 40s linear infinite;
+}
+
+/* ─── Edge Fades ──────────────────────────────────────────────────────────── */
+
+.marquee-fade-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rem;
+  z-index: 10;
+  background: linear-gradient(to right, #0e0e0e, transparent);
+  pointer-events: none;
+}
+
+.marquee-fade-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rem;
+  z-index: 10;
+  background: linear-gradient(to left, #0e0e0e, transparent);
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .marquee-fade-left,
+  .marquee-fade-right {
+    width: 10rem;
+  }
+}
+
+/* ─── Tool Card ───────────────────────────────────────────────────────────── */
+
+.tool-card-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.1rem 1.4rem 0.9rem;
+  min-width: 110px;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: default;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.tool-card-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+@media (min-width: 640px) {
+  .tool-card-item {
+    min-width: 130px;
+    padding: 1.3rem 1.6rem 1.1rem;
+    border-radius: 1.15rem;
+  }
+}
+
+/* Glow effect behind icon */
+.tool-card-glow {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+/* Icon */
+.tool-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .tool-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+}
+
+/* Name */
+.tool-card-name {
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: center;
+  transition: color 0.35s ease;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 640px) {
+  .tool-card-name {
+    font-size: 0.78rem;
+  }
+}
+
+/* Bottom accent bar */
+.tool-card-accent {
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  border-radius: 2px;
+  transform-origin: center;
+}
