@@ -1174,9 +1174,48 @@ function ResumeModal({ pdf, title, onClose }: any) {
   );
 }
 
+// ─── Preloader ────────────────────────────────────────────────────────────────
+
+function Preloader() {
+  return (
+    <motion.div
+      key="preloader"
+      className="fixed inset-0 z-[500] flex flex-col items-center justify-center bg-[#050505]"
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className="flex flex-col items-center gap-8">
+        {/* Blinking recording dot & loading text */}
+        <div className="flex items-center gap-3">
+          <div className="w-2 h-2 rounded-full bg-red-600 animate-[ping_1.5s_cubic-bezier(0,0,0.2,1)_infinite] opacity-80"></div>
+          <span className="text-[10px] sm:text-xs uppercase tracking-[0.4em] font-mono text-[#E1E0CC]/70">
+            Connecting
+          </span>
+        </div>
+        {/* Minimal progress line */}
+        <div className="w-48 h-[1px] bg-white/10 relative overflow-hidden">
+          <motion.div
+            className="absolute top-0 left-0 bottom-0 bg-[#E1E0CC]"
+            initial={{ width: "0%" }}
+            animate={{ width: "100%" }}
+            transition={{ duration: 2.5, ease: [0.16, 1, 0.3, 1] }}
+          />
+        </div>
+        <div className="text-[#E1E0CC]/40 font-serif italic text-sm mt-4">
+          Loading Cinematics...
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 // ─── App ──────────────────────────────────────────────────────────────────────
 
 export default function App() {
+  const [showLoader, setShowLoader] = useState(true);
+  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+
   const [showAbout, setShowAbout] = useState(false);
   const [showGallery, setShowGallery] = useState(false);
   const [selectedResume, setSelectedResume] = useState<{
@@ -1188,6 +1227,15 @@ export default function App() {
     target: aboutRef,
     offset: ["start 0.8", "end 0.2"],
   });
+
+  useEffect(() => {
+    // Artificial minimum delay so the aesthetic loader can be appreciated,
+    // plus waits for the video to be actually loaded.
+    if (isVideoLoaded) {
+      const timer = setTimeout(() => setShowLoader(false), 2600); 
+      return () => clearTimeout(timer);
+    }
+  }, [isVideoLoaded]);
 
   const aboutText =
     "Over the last seven years, I have worked with Parallax, a Berlin-based production house that crafts cinema, series, and Noir Studio in Paris. Together, we have created work that has earned international acclaim at several major festivals.";
@@ -1223,6 +1271,9 @@ export default function App() {
   return (
     <main className="bg-black selection:bg-primary selection:text-black shrink-0 relative">
       <AnimatePresence mode="wait">
+        {showLoader && <Preloader />}
+      </AnimatePresence>
+      <AnimatePresence mode="wait">
         {showAbout && <AboutScene onClose={() => setShowAbout(false)} />}
         {showGallery && <GalleryScene onClose={() => setShowGallery(false)} />}
         {selectedResume && (
@@ -1252,6 +1303,7 @@ export default function App() {
             animate={{ scale: 1 }}
             transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
             src={background_video}
+            onLoadedData={() => setIsVideoLoaded(true)}
             autoPlay
             loop
             muted
